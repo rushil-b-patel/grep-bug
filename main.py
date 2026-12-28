@@ -16,15 +16,17 @@ result = subprocess.run(
 )
 
 found = {}
-if result.returncode == 0:
-    for branch in branches:
-        found[branch.split("/")[1]] = []
+for branch in branches:
+    found[branch.split("/")[1]] = []
 
+if result.returncode == 0:
     for row in result.stdout.splitlines():
         branch, file, line, *_ = row.split(":")
         found[branch.split("/")[1]].append((file, line))
 
+    print(found)
+
 elif result.returncode == 1:
     print("Not found :)")
 else:
-    print("something's wrong...")
+    print(result.stderr)
